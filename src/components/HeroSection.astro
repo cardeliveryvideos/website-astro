@@ -1,7 +1,8 @@
 <section id="hero" class="hero">
   <video
     class="hero-video"
-    preload="auto"
+    preload="metadata"
+    poster="/images/hero/delivery-poster.webp"
     autoplay
     muted
     loop
@@ -16,6 +17,7 @@
     />
     <!-- Desktop video (landscape / wide screens) -->
     <source
+      media="(width > 768px)"
       src="https://res.cloudinary.com/dcnymdzis/video/upload/v1782464966/hero-desktop_q4jygg.mp4"
       type="video/mp4"
     />

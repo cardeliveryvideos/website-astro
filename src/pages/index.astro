@@ -9,14 +9,12 @@ import PortfolioSection from "@components/PortfolioSection.astro";
 import ContactUsSection from "@components/ContactUsSection.astro";
 import FAQ from "@components/FAQ.astro";
 import { getPageSeo } from "../lib/pageSeo";
-const canonicalUrl = new URL("/home", Astro.site).toString();
 const seo = await getPageSeo("home");
 ---
 
 <BaseLayout
   title={seo.seoTitle}
   description={seo.seoDescription}
-  canonicalURL={canonicalUrl}
   ogImage={seo.ogImage}
   noindex={seo.noindex}
 >

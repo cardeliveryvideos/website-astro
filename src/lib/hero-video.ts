@@ -1,22 +1,18 @@
-const video = document.querySelector<HTMLVideoElement>('.hero-video');
+document.addEventListener('astro:after-swap', () => {
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  if (video) video.muted = video.defaultMuted;
+});
 
-if (video) {
-  const BREAKPOINT = 768;
+document.addEventListener('astro:page-load', () => {
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  const mobileSource = video?.querySelector<HTMLSourceElement>('source[media]');
+  if (!video || !mobileSource) return;
 
-  function getCorrectSrc(): string {
-    const mobileSrc = video!.querySelector<HTMLSourceElement>('source[media]')?.src ?? '';
-    const desktopSrc = video!.querySelectorAll<HTMLSourceElement>('source')[1]?.src ?? '';
-    return window.innerWidth <= BREAKPOINT ? mobileSrc : desktopSrc;
-  }
+  const mobileViewport = window.matchMedia(mobileSource.media);
+  const reload = () => video.load();
+  mobileViewport.addEventListener('change', reload);
 
-  let currentSrc = getCorrectSrc();
-
-  window.addEventListener('resize', () => {
-    const newSrc = getCorrectSrc();
-    if (newSrc !== currentSrc) {
-      currentSrc = newSrc;
-      video!.src = newSrc;
-      video!.play();
-    }
-  });
-}
+  document.addEventListener('astro:before-swap', () => {
+    mobileViewport.removeEventListener('change', reload);
+  }, { once: true });
+});

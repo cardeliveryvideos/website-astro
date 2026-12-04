@@ -3,9 +3,16 @@ import { getCollection } from 'astro:content';
 
 const WHATSAPP_NUMBER = "917288877718"; // no + or spaces
 
-function buildWhatsAppLink(pkg: { category: string; title: string; price: string }) {
+function buildWhatsAppLink(pkg: {
+  category: string;
+  title: string;
+  price: string;
+  features: { label: string }[];
+}) {
+  const features = pkg.features.map(({ label }) => `- ${label}`).join('\n');
   const message =
     `Hi! I'd like to book the *${pkg.category} – ${pkg.title}* package (${pkg.price}) with Concept Photography.\n\n` +
+    `${features}\n\n` +
     `Could you please share availability?\n\nThank you!`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
@@ -379,6 +386,7 @@ const iconPaths: Record<string, string> = {
 
   /* ─── FOOTER ───────────────────────────────────────────── */
   .card-footer {
+    container-type: inline-size;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -479,6 +487,12 @@ const iconPaths: Record<string, string> = {
   }
 
   /* ─── RESPONSIVE ───────────────────────────────────────── */
+  @container (width < 15.25rem) {
+    .card-cta {
+      padding-inline: var(--px-4);
+    }
+  }
+
   @media screen and (max-width: 64rem) {
     .packages-grid {
       grid-template-columns: repeat(2, 1fr);

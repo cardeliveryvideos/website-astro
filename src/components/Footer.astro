@@ -36,7 +36,7 @@ const currentYear = new Date().getFullYear();
             <a href="/#about" class="footer-link">About</a>
           </li>
           <li>
-            <a href="/#portfolio" class="footer-link">Portfolio</a>
+            <a href="/portfolio/photos" class="footer-link">Portfolio</a>
           </li>
           <li>
             <a href="/#how-it-works" class="footer-link">How it Works</a>
@@ -55,6 +55,11 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a href="/legal/terms" class="footer-link">Terms & Conditions</a>
+          </li>
+          <li data-analytics-preference hidden>
+            <button type="button" class="analytics-toggle" data-analytics-toggle aria-pressed="false">
+              Analytics cookies <span data-analytics-state aria-hidden="true">Off</span>
+            </button>
           </li>
           <!-- <li>
                         <a href="/sitemap-index.xml" class="footer-link"
@@ -202,6 +207,19 @@ const currentYear = new Date().getFullYear();
 
   .contact-info {
     font-style: normal;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .analytics-toggle {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .footer-secondary {

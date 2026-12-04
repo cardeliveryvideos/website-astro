@@ -6,7 +6,8 @@ export default config({
   storage: {
     kind: "github",
     repo: "cardeliveryvideos/website-astro",
-    clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID || "") as string,
+    clientId: (import.meta.env.PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID ||
+      "") as string,
   },
 
   ui: {
@@ -41,7 +42,8 @@ export default config({
         }),
         defaultOgImage: fields.url({
           label: "Default OG/Share Image URL",
-          description: "Upload at /admin-tools/upload-image, then paste the URL here.",
+          description:
+            "Upload at /admin-tools/upload-image, then paste the URL here.",
         }),
         twitterHandle: fields.text({
           label: "Twitter/X Handle",
@@ -58,7 +60,8 @@ export default config({
         name: fields.text({ label: "Business Name" }),
         legalName: fields.text({
           label: "Legal Name (optional)",
-          description: "For schema markup — defaults to Business Name (uppercased) if left blank",
+          description:
+            "For schema markup — defaults to Business Name (uppercased) if left blank",
         }),
         logoUrl: fields.url({ label: "Logo Image URL" }),
         phone: fields.text({ label: "Phone Number" }),
@@ -73,8 +76,14 @@ export default config({
         openingHours: fields.array(
           fields.object({
             days: fields.text({ label: "Days", description: 'e.g. "Mo-Sa"' }),
-            opens: fields.text({ label: "Opens (24h)", description: 'e.g. "09:00"' }),
-            closes: fields.text({ label: "Closes (24h)", description: 'e.g. "20:00"' }),
+            opens: fields.text({
+              label: "Opens (24h)",
+              description: 'e.g. "09:00"',
+            }),
+            closes: fields.text({
+              label: "Closes (24h)",
+              description: 'e.g. "20:00"',
+            }),
           }),
           {
             label: "Opening Hours",
@@ -119,15 +128,20 @@ export default config({
         }),
         category: fields.text({
           label: "Category",
-          description: 'e.g. "Car Delivery", "Bike Delivery", "Photography Tips"',
+          description:
+            'e.g. "Car Delivery", "Bike Delivery", "Photography Tips"',
         }),
         audience: fields.text({ label: "Strategic Focus / Audience" }),
-        date: fields.date({ label: "Published Date", defaultValue: { kind: "today" } }),
+        date: fields.date({
+          label: "Published Date",
+          defaultValue: { kind: "today" },
+        }),
         heroImage: fields.url({
-          label: "Hero Image URL",
+          la  bel: "Hero Image URL",
           directory: "public/images/blog",
           publicPath: "/images/blog/",
-          description: "Upload at /admin-tools/upload-image, then paste the URL here.",
+          description:
+            "Upload at /admin-tools/upload-image, then paste the URL here.",
         }),
         heroImageAlt: fields.text({ label: "Image Alt Text" }),
         seoTitle: fields.text({ label: "SEO Title Override (optional)" }),
@@ -159,7 +173,8 @@ export default config({
         }),
         image: fields.url({
           label: "Photo URL",
-          description: "Upload at /admin-tools/upload-image, then paste the URL here.",
+          description:
+            "Upload at /admin-tools/upload-image, then paste the URL here.",
         }),
         altText: fields.text({
           label: "Alt Text / Caption",
@@ -197,7 +212,10 @@ export default config({
       format: { data: "json" },
       schema: {
         internalName: fields.slug({
-          name: { label: "Internal Name", description: "Used for the file slug only — not shown on the site." },
+          name: {
+            label: "Internal Name",
+            description: "Used for the file slug only — not shown on the site.",
+          },
         }),
         order: fields.integer({
           label: "Display Order",
@@ -211,7 +229,10 @@ export default config({
         }),
         title: fields.text({ label: "Title" }),
         description: fields.text({ label: "Description", multiline: true }),
-        publishedAt: fields.date({ label: "Published Date", defaultValue: { kind: "today" } }),
+        publishedAt: fields.date({
+          label: "Published Date",
+          defaultValue: { kind: "today" },
+        }),
         type: fields.select({
           label: "Type",
           options: [
@@ -221,7 +242,10 @@ export default config({
           defaultValue: "Car Delivery",
         }),
         brand: fields.text({ label: "Brand (optional)" }),
-        channelTitle: fields.text({ label: "Channel Title", defaultValue: "Concept Photography Events" }),
+        channelTitle: fields.text({
+          label: "Channel Title",
+          defaultValue: "Concept Photography Events",
+        }),
       },
     }),
 
@@ -248,10 +272,14 @@ export default config({
           ],
           defaultValue: "Car Delivery",
         }),
-        title: fields.text({ label: "Package Title", description: 'e.g. "Photo + Video" or "Video Only"' }),
+        title: fields.text({
+          label: "Package Title",
+          description: 'e.g. "Photo + Video" or "Video Only"',
+        }),
         price: fields.integer({
           label: "Price (INR)",
-          description: "Numbers only, e.g. 6000 — ₹ and comma formatting are added automatically",
+          description:
+            "Numbers only, e.g. 6000 — ₹ and comma formatting are added automatically",
         }),
         image: fields.image({
           label: "Card Background Image",
@@ -291,7 +319,8 @@ export default config({
         internalName: fields.slug({
           name: {
             label: "Internal Name (do not edit)",
-            description: "Used for the filename only — the Page dropdown below is what actually matters.",
+            description:
+              "Used for the filename only — the Page dropdown below is what actually matters.",
           },
         }),
         page: fields.select({
@@ -306,9 +335,17 @@ export default config({
           defaultValue: "home",
         }),
         seoTitle: fields.text({ label: "SEO Title" }),
-        seoDescription: fields.text({ label: "Meta Description", multiline: true }),
-        ogImage: fields.url({ label: "Share Image URL (optional — falls back to site default)" }),
-        noindex: fields.checkbox({ label: "Hide this page from search engines (noindex)", defaultValue: false }),
+        seoDescription: fields.text({
+          label: "Meta Description",
+          multiline: true,
+        }),
+        ogImage: fields.url({
+          label: "Share Image URL (optional — falls back to site default)",
+        }),
+        noindex: fields.checkbox({
+          label: "Hide this page from search engines (noindex)",
+          defaultValue: false,
+        }),
       },
     }),
   },

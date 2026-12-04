@@ -3,7 +3,7 @@
   "order": 2,
   "category": "Car Delivery",
   "title": "Video Only",
-  "price": 5000,
+  "price": 3300,
   "image": "/images/packages/video-only/image.jpg",
   "imageAlt": "car-delivery-video-only",
   "features": [
@@ -13,7 +13,7 @@
     },
     {
       "icon": "film",
-      "label": "Video Editing"
+      "label": "Video Editing with Pocket 3"
     },
     {
       "icon": "play",

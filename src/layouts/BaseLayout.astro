@@ -58,7 +58,8 @@ const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
 <!doctype html>
 <html lang={SITE.LOCALE ?? "en"}>
   <head>
-    <!-- Must be first: sets data-theme before any CSS renders — prevents flash -->
+    <meta charset="UTF-8" />
+    <!-- Set data-theme before CSS renders to prevent a theme flash. -->
     <script is:inline>
       (() => {
         const theme = localStorage.getItem("theme") || "dark";
@@ -66,36 +67,14 @@ const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
       })();
     </script>
 
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-TK6J267N');
-    </script>
-    <!-- End Google Tag Manager -->
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-47PBC894Y5"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-47PBC894Y5');
-    </script>
+
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
-    <link
-      rel="preload"
-      as="image"
-      href="/hero-video-poster.webp"
-      fetchpriority="high"
-    />
 
     <!-- Preload fonts -->
     <Font cssVariable="--font-dm-sans" />
@@ -145,22 +124,14 @@ const businessSchema = localBusinessSchema(businessInfo, canonicalURL);
     }
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-TK6J267N"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      ></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
+
 
     <Header />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <script is:inline type="module" src="/scripts/analytics.js"></script>
 
     <script>
       function initThemeToggle() {

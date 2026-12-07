@@ -3,7 +3,7 @@
   "order": 3,
   "category": "Bike Delivery",
   "title": "Photo + Video",
-  "price": 5000,
+  "price": 4300,
   "image": "/images/packages/bike-delivery-photo-video/image.jpg",
   "imageAlt": "bike-delivery-photo+video-package",
   "features": [
@@ -17,7 +17,7 @@
     },
     {
       "icon": "film",
-      "label": "Video Editing"
+      "label": "Video Editing with Camera"
     },
     {
       "icon": "play",

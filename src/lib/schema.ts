@@ -6,7 +6,7 @@ export function articleSchema(post: CollectionEntry<"blog">, url: string) {
     "@type": "Article",
     headline: post.data.seoTitle || post.data.title,
     description: post.data.seoDescription || post.data.description,
-    image: post.data.heroImage,
+    image: post.data.heroImage ? new URL(post.data.heroImage, url).href : undefined,
     datePublished: post.data.date.toISOString(),
     author: { "@type": "Organization", name: "Concept Photography" },
     mainEntityOfPage: url,

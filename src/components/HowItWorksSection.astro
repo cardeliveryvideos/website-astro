@@ -1,34 +1,34 @@
 ---
+const imageDirectory = "/images/how-it-works";
+const imageWidths = [384, 768, 1280, 1664];
+const imageSizes = [
+  "(max-width: 42.188rem) calc(100vw - 2.5rem)",
+  "(max-width: 48rem) calc(100vw - 3.5rem)",
+  "(max-width: 64rem) calc((100vw - 5.5rem) / 2)",
+  "min(43rem, calc((100vw - 12rem) / 2))",
+].join(", ");
+
 const processSteps = [
   {
-    id: 1,
     title: "Book & Concept",
     description:
       "Once your car or bike delivery is confirmed, you can book our photography service in advance or even on the same day. We coordinate with you for the timing, location, and delivery details to ensure we don’t miss any important moment.",
-    image: {
-      src: "https://placehold.co/1272x660/1a1a1a/ffffff?text=Step+1:+Planning+%26+Storyboarding",
-      alt: "A planner designing a custom YouTube thumbnail and video storyboard layout for an upcoming family car delivery vlog",
-    },
+    image: "automotive-shoot-planning",
+    alt: "Illustration of an Indian cinematographer checking a mirrorless camera beside automotive shoot references and lenses",
   },
   {
-    id: 2,
     title: "Direct & Shoot",
     description:
-      'Our  team  arrives  at  the  delivery  location  and  professionally  captures  the  entire  experience  from  vehicle  arrival,  unveiling,  key  handover,  to  the  emotional  reactions  of  the  customer  and  family. We focus on natural expressions and real celebration moments.',
-    image: {
-      src: "https://placehold.co/1272x660/2a2a2a/ffffff?text=Step+2:+The+Indian+Showroom+Handover",
-      alt: "An Indian family and a vlogger posing next to a new mid-size SUV decorated with traditional flower garlands and a giant delivery key inside the dealership",
-    },
+      "Our team arrives at the delivery location and professionally captures the entire experience from vehicle arrival, unveiling, key handover, to the emotional reactions of the customer and family. We focus on natural expressions and real celebration moments.",
+    image: "cinematic-car-delivery-shoot",
+    alt: "Illustration of a cinematographer filming an Indian couple receiving their car key in a showroom",
   },
   {
-    id: 3,
     title: "Edit & Deliver",
     description:
-      "After  the  shoot,  we  carefully  select  the  best  moments  and  enhance  them  with  cinematic  color  grading,  clean  editing,  and  storytelling  style  effects.  Both  photos  and  videos  are  edited  to  look premium and visually engaging for social media and personal memories.\n\n The  final  output  is  delivered  in  high-quality  digital  format,  ready  to  use  for  Instagram, WhatsApp,  or  marketing  purposes.  You  receive  a  complete  set  of  photos  and  cinematic  reels that  perfectly  preserve  your  delivery  memory.You  receive  high-quality  images  and  reels ready for social media and personal memories.",
-    image: {
-      src: "https://placehold.co/1272x660/1a1a1a/ffffff?text=Step+3:+Editing+YouTube+Thumbnails+%26+Reels",
-      alt: "A content creator designing high-click-through-rate YouTube thumbnails and editing vertical Instagram Reels of the vehicle delivery",
-    },
+      "After the shoot, we carefully select the best moments and enhance them with cinematic color grading, clean editing, and storytelling style effects. Both photos and videos are edited to look premium and visually engaging for social media and personal memories.\n\nThe final output is delivered in high-quality digital format, ready to use for Instagram, WhatsApp, or marketing purposes. You receive a complete set of photos and cinematic reels that perfectly preserve your delivery memory.",
+    image: "automotive-post-production",
+    alt: "Illustration of a video editor color grading car delivery footage on a widescreen monitor",
   },
 ];
 ---
@@ -40,7 +40,7 @@ const processSteps = [
       <h2 class="section-title">Your delivery, made cinematic.</h2>
       <div class="process-steps">
         {
-          processSteps.map((step, index) => (
+          processSteps.map((step) => (
             <div class="process-step">
               <div class="process-step-content">
                 <h3 class="section-subtitle process-step-title">
@@ -48,17 +48,22 @@ const processSteps = [
                 </h3>
                 <p class="process-step-description">{step.description}</p>
               </div>
-              <div class="process-step-image-wrapper">
-                <img
-                  src={step.image.src}
-                  alt={step.image.alt}
-                  width="1272"
-                  height="660"
-                  class="media"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding={index === 0 ? "sync" : "async"}
-                />
-              </div>
+              <img
+                class="process-step-image"
+                src={`${imageDirectory}/${step.image}.webp`}
+                srcset={imageWidths
+                  .map((width) => {
+                    const suffix = width === 1664 ? "" : `-${width}`;
+                    return `${imageDirectory}/${step.image}${suffix}.webp ${width}w`;
+                  })
+                  .join(", ")}
+                sizes={imageSizes}
+                width="1664"
+                height="936"
+                alt={step.alt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           ))
         }
@@ -76,7 +81,7 @@ const processSteps = [
 
   .process-step {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--px-64);
     align-items: center;
   }
@@ -98,26 +103,15 @@ const processSteps = [
     max-width: 31.25rem;
   }
 
-  .process-step-image-wrapper {
+  .process-step-image {
+    display: block;
     width: 100%;
-    height: 100%;
-    max-height: 20.625rem;
-    overflow: hidden;
-  }
-
-  .media {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
   }
 
   @media screen and (max-width: 64rem) {
     .process-step {
       gap: var(--px-32);
-    }
-
-    .process-images {
-      max-height: 18rem;
     }
   }
 
@@ -128,23 +122,19 @@ const processSteps = [
 
     .process-step {
       grid-template-columns: 1fr;
-      gap: var(--px-32);
+      gap: var(--px-16);
     }
 
     .process-step:nth-child(even) {
       direction: ltr;
     }
 
-    .process-step-content {
+    .process-step-image {
       order: -1;
     }
 
     .process-step-description {
       max-width: 100%;
-    }
-
-    .process-images {
-      max-height: 15rem;
     }
   }
 </style>

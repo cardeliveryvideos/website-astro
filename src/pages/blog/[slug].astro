@@ -22,13 +22,16 @@ const { Content } = await render(post);
 const pageTitle = post.data.seoTitle || post.data.title;
 const pageDescription = post.data.seoDescription || post.data.description;
 const canonicalUrl = new URL(`/blog/${post.id}`, Astro.site).toString();
+const heroImageUrl = post.data.heroImage
+  ? new URL(post.data.heroImage, canonicalUrl).href
+  : siteSettings.defaultOgImage;
 ---
 
 <BaseLayout
   title={`${pageTitle}`}
   description={pageDescription}
   canonicalURL={canonicalUrl}
-  ogImage={post.data.heroImage || siteSettings.defaultOgImage}
+  ogImage={heroImageUrl}
   >
   <StructuredData schema={articleSchema(post, canonicalUrl)} />
 

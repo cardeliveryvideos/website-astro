@@ -1,6 +1,6 @@
 ---
 title: 'Privacy Policy'
-lastUpdated: 'June, 2026'
+lastUpdated: 'December, 2026'
 ---
 
 > **Car & Bike Delivery Videos - Hyderabad** 
@@ -47,7 +47,7 @@ Delivery dealership name and address
 
 **Information collected automatically:** 
 
-Basic website analytics (pages visited, time spent, device type) \
+Basic website analytics (pages visited, time spent, device type) if you enable analytics cookies \
 IP address and browser type via standard web logs 
 
 **From social media:**
@@ -84,8 +84,8 @@ You retain the right to request removal of your content from our platforms at an
 
 Service delivery: with the dealership, if coordination requires it \
 Legal obligation: if required by law or a valid court order \
-Payment processing: if you pay online, your payment is handled by a third-party processor (UPI) 
-— we do not store card details 
+Payment processing: if you pay online, your payment is handled by a third-party processor (UPI). We do not store card details. \
+Website analytics: Google Analytics receives basic usage data when you enable analytics cookies (see Section 9).
 
 ## 7. Data Retention
 
@@ -106,9 +106,9 @@ conceptphotography07@gmail.com OR +91 7288877718
 
 ## 9. Cookies
 
-Our website may use basic cookies for analytics (e.g., Google Analytics). These track general 
-usage patterns and do not identify you personally. You can disable cookies in your browser 
-settings at any time. 
+Analytics cookies are off by default. You can turn them on or off using the **Analytics cookies** control in the footer. If you turn them on, we use Google Analytics and Google Tag Manager to measure how visitors use the site. Google receives usage data such as the pages visited and the type of device used.
+
+Your choice is stored in this browser. Turning analytics cookies off stops future analytics from this site. You can also clear existing analytics cookies in your browser settings. The site keeps analytics off when your browser sends a Global Privacy Control or Do Not Track signal.
 
 ## 10. Changes to This Policy
 
